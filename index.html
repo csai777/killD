@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KillD — Enter GodMode</title>
+  <meta name="description" content="Kill your distractions. Unlock deep focus." />
+
+  <!-- Premium fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="bg">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--blue"></div>
+    <div class="bg-glow bg-glow--red"></div>
+    <div class="bg-scanlines"></div>
+  </div>
+
+  <!-- Floating particles (pure CSS) -->
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app">
+    <a href="index.html" class="landing-logo" aria-label="KillD home">
+      <span class="landing-logo-text">KillD</span><span class="landing-logo-dot"></span>
+    </a>
+    <a href="settings.html" class="splash-settings" aria-label="Settings" title="Settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </a>
+
+    <!-- Mobile-inspired status bar -->
+    <header class="status-bar">
+      <span class="status-dot"></span>
+      <span class="status-label">FOCUS MODE</span>
+      <span class="status-time">∞</span>
+    </header>
+
+    <!-- Hero content -->
+    <section class="hero">
+      <p class="badge">
+        <span class="badge-dot"></span>
+        Productivity redefined
+      </p>
+
+      <h1 class="title">
+        <span class="title-main">KillD</span>
+      </h1>
+
+      <p class="subtitle">Enter GodMode</p>
+
+      <p class="tagline">
+        Kill your distractions. Unlock deep focus.
+      </p>
+
+      <a href="dashboard.html" class="cta" role="button" id="enterGodMode">
+        <span class="cta-glow"></span>
+        <span class="cta-text">ENTER GOD MODE</span>
+      </a>
+
+      <!-- Trust indicators -->
+      <ul class="stats">
+        <li>
+          <strong>10x</strong>
+          <span>Deep work</span>
+        </li>
+        <li class="stats-divider" aria-hidden="true"></li>
+        <li>
+          <strong>0</strong>
+          <span>Distractions</span>
+        </li>
+        <li class="stats-divider" aria-hidden="true"></li>
+        <li>
+          <strong>∞</strong>
+          <span>Flow state</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bottom nav hint (mobile app feel) -->
+    <nav class="bottom-nav" aria-label="App navigation">
+      <span class="nav-item nav-item--active"></span>
+      <span class="nav-item"></span>
+      <span class="nav-item"></span>
+    </nav>
+  </main>
+
+</body>
+</html>

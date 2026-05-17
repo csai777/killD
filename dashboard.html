@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KillD — Focus Dashboard</title>
+  <meta name="description" content="Your command center for deep focus." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+
+  <script src="killd-settings.js"></script>
+  <script>
+    KillDSettings.applyTheme(KillDSettings.load().theme);
+  </script>
+</head>
+<body>
+  <div class="bg">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--blue"></div>
+    <div class="bg-glow bg-glow--red"></div>
+    <div class="bg-scanlines"></div>
+  </div>
+
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app app--dashboard" id="app">
+    <header class="dash-header glass">
+      <a href="index.html" class="dash-back" aria-label="Back to home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </a>
+      <div class="dash-header-center">
+        <h1 class="dash-title">Focus Dashboard</h1>
+        <p class="dash-subtitle">GodMode active</p>
+      </div>
+      <a href="settings.html" class="settings-link" aria-label="Open settings" title="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </a>
+    </header>
+
+    <div class="dash-live-wrap">
+      <span class="dash-live glass" id="liveBadge">
+        <span class="dash-live-dot"></span>
+        IDLE
+      </span>
+    </div>
+
+    <section class="streak-panel glass" aria-label="Focus streak and achievements">
+      <header class="streak-panel-header">
+        <div class="streak-panel-title-wrap">
+          <span class="streak-flame" aria-hidden="true">&#9889;</span>
+          <div>
+            <p class="card-label">Streak command</p>
+            <h2 class="streak-panel-title">GodMode Streaks</h2>
+          </div>
+        </div>
+        <span class="streak-today-pill" id="streakTodayPill" hidden>Today ✓</span>
+      </header>
+
+      <div class="streak-stats-row">
+        <article class="streak-stat streak-stat--current">
+          <p class="streak-stat-value" id="streakDays">0</p>
+          <p class="streak-stat-label">Daily streak</p>
+          <p class="streak-stat-sub" id="streakStatus">Start a session today</p>
+        </article>
+        <div class="streak-stat-divider" aria-hidden="true"></div>
+        <article class="streak-stat streak-stat--longest">
+          <p class="streak-stat-value" id="longestStreak">0</p>
+          <p class="streak-stat-label">Longest streak</p>
+          <p class="streak-stat-sub">Personal best</p>
+        </article>
+      </div>
+      <div class="progress-futuristic progress-futuristic--streak">
+        <div class="progress-futuristic-header">
+          <span class="card-label">Next milestone</span>
+          <span class="progress-percent" id="streakMilestone">3 days</span>
+        </div>
+        <div class="progress-futuristic-track">
+          <div class="progress-futuristic-fill" id="streakBarFill"></div>
+          <div class="progress-futuristic-glow"></div>
+        </div>
+        <span class="progress-futuristic-label" id="streakLabel">0 / 30 days</span>
+      </div>
+
+      <div class="badges-section">
+        <div class="badges-header">
+          <p class="card-label">Achievements</p>
+          <span class="badges-count" id="badgesUnlocked">0 / 8</span>
+        </div>
+        <div class="badge-grid" id="badgeGrid" role="list"></div>
+      </div>
+    </section>
+
+    <section class="timer-section glass timer-hub" aria-label="Focus timer">
+      <p class="timer-mode">
+        <span class="timer-mode-dot"></span>
+        <span id="timerModeLabel">25 MIN GODMODE</span>
+      </p>
+
+      <div class="duration-setup">
+        <label class="duration-label" for="customMinutes">Focus duration (minutes)</label>
+        <div class="duration-input-row">
+          <input type="number" id="customMinutes" class="duration-input glass" min="1" max="180" value="25" inputmode="numeric" aria-label="Focus duration in minutes" />
+          <button type="button" class="btn-apply glass" id="btnApplyDuration">SET</button>
+        </div>
+        <div class="duration-quick" role="group" aria-label="Quick duration">
+          <button type="button" class="quick-min" data-minutes="1">1m</button>
+          <button type="button" class="quick-min" data-minutes="15">15m</button>
+          <button type="button" class="quick-min" data-minutes="25">25m</button>
+          <button type="button" class="quick-min" data-minutes="45">45m</button>
+          <button type="button" class="quick-min" data-minutes="120">120m</button>
+        </div>
+      </div>
+
+      <div class="timer-ring" id="timerRing">
+        <svg class="timer-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="timer-track" cx="100" cy="100" r="88" />
+          <circle class="timer-progress" id="timerProgress" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="timer-display">
+          <div class="timer-digits" id="timerDigits" aria-live="polite">
+            <span class="timer-value" id="timerDisplay">25:00</span>
+          </div>
+          <span class="timer-status" id="timerStatus">Ready to focus</span>
+        </div>
+      </div>
+
+      <div class="progress-futuristic progress-futuristic--session">
+        <div class="progress-futuristic-header">
+          <span class="card-label">Session progress</span>
+          <span class="progress-percent" id="sessionPercent">0%</span>
+        </div>
+        <div class="progress-futuristic-track">
+          <div class="progress-futuristic-fill progress-futuristic-fill--session" id="sessionBarFill"></div>
+          <div class="progress-futuristic-glow"></div>
+          <div class="progress-futuristic-scan"></div>
+        </div>
+      </div>
+
+      <div class="timer-controls" aria-label="Timer controls">
+        <button type="button" class="timer-btn timer-btn--start glass-btn" id="btnStartSession">
+          <span class="btn-glow btn-glow--blue"></span>
+          <span class="btn-label" id="btnStartLabel">START SESSION</span>
+        </button>
+        <button type="button" class="timer-btn timer-btn--pause glass-btn" id="btnPause" disabled>
+          <span class="btn-glow btn-glow--amber"></span>
+          <span class="btn-label">PAUSE</span>
+        </button>
+        <button type="button" class="timer-btn timer-btn--reset glass-btn" id="btnReset">
+          <span class="btn-glow btn-glow--red"></span>
+          <span class="btn-label">RESET</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card glass card--distraction" aria-label="Distraction counter">
+      <div class="distraction-header">
+        <p class="card-label">Distractions</p>
+        <span class="distraction-session" id="distractionLabel">this session</span>
+      </div>
+      <div class="distraction-row">
+        <span class="distraction-count" id="distractionCount">0</span>
+        <button type="button" class="btn-distraction glass" id="btnDistraction" aria-label="Log a distraction">
+          <span>+ LOG DISTRACTION</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Distraction app usage tracker -->
+    <section class="app-tracker glass" aria-label="Distraction app usage tracker">
+      <div class="app-tracker-header">
+        <div>
+          <p class="card-label">App usage tracker</p>
+          <h2 class="app-tracker-title">Distraction Intel</h2>
+        </div>
+        <span class="app-tracker-date" id="trackerDate">Today</span>
+      </div>
+
+      <div class="stat-cards" id="statCards">
+        <article class="stat-card stat-card--total">
+          <span class="stat-card-icon" aria-hidden="true">&#9670;</span>
+          <p class="stat-card-value" id="statTotalOpens">0</p>
+          <p class="stat-card-label">Total opens</p>
+          <div class="stat-card-bar"><span id="statTotalBar"></span></div>
+        </article>
+        <article class="stat-card stat-card--top">
+          <span class="stat-card-icon" aria-hidden="true">&#9889;</span>
+          <p class="stat-card-value stat-card-value--text" id="statTopApp">—</p>
+          <p class="stat-card-label">Top offender</p>
+          <p class="stat-card-meta" id="statTopCount">0 opens</p>
+        </article>
+        <article class="stat-card stat-card--session">
+          <span class="stat-card-icon" aria-hidden="true">&#9672;</span>
+          <p class="stat-card-value" id="statSessionOpens">0</p>
+          <p class="stat-card-label">This session</p>
+          <div class="stat-card-bar stat-card-bar--red"><span id="statSessionBar"></span></div>
+        </article>
+        <article class="stat-card stat-card--score">
+          <span class="stat-card-icon" aria-hidden="true">&#9733;</span>
+          <p class="stat-card-value" id="statFocusScore">100</p>
+          <p class="stat-card-label">Focus score</p>
+          <p class="stat-card-meta" id="statScoreLabel">GodMode</p>
+        </article>
+      </div>
+
+      <p class="app-tracker-hint">Tap an app to log usage during a focus session</p>
+      <ul class="app-list" id="appList" role="list"></ul>
+    </section>
+
+    <section class="card glass card--quote" aria-label="Motivational quote">
+      <p class="quote-session-tag" id="quoteSessionTag">Session wisdom</p>
+      <p class="quote-icon" aria-hidden="true">"</p>
+      <blockquote>
+        <p class="quote-text" id="quoteText">Kill your distractions. Unlock deep focus.</p>
+        <footer class="quote-author" id="quoteAuthor">— KillD</footer>
+      </blockquote>
+    </section>
+
+    <nav class="bottom-nav" aria-label="App navigation">
+      <a href="index.html" class="nav-item" title="Home"></a>
+      <span class="nav-item nav-item--active" title="Dashboard"></span>
+      <a href="settings.html" class="nav-item" title="Settings"></a>
+    </nav>
+  </main>
+
+  <div class="modal-overlay" id="completionModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal glass" id="completionModalCard">
+      <div class="modal-success-burst" aria-hidden="true"></div>
+      <div class="modal-glow" aria-hidden="true"></div>
+      <p class="modal-badge">&#9889; VICTORY &#9889;</p>
+      <h2 class="modal-title" id="modalTitle">GOD MODE SESSION COMPLETED</h2>
+      <p class="modal-subtitle" id="modalSubtitle">You stayed locked in.</p>
+
+      <ul class="modal-stats">
+        <li>
+          <span class="modal-stat-value" id="modalTime">25:00</span>
+          <span class="modal-stat-label">Focused</span>
+        </li>
+        <li>
+          <span class="modal-stat-value" id="modalDistractions">0</span>
+          <span class="modal-stat-label">Distractions</span>
+        </li>
+        <li>
+          <span class="modal-stat-value" id="modalStreak">0</span>
+          <span class="modal-stat-label">Day streak</span>
+        </li>
+      </ul>
+
+      <p class="modal-quote" id="modalQuote"></p>
+
+      <button type="button" class="btn btn--start glass-btn modal-btn" id="modalClose">
+        <span class="btn-glow btn-glow--blue"></span>
+        <span class="btn-label">CONTINUE</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

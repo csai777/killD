@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KillD — Settings</title>
+  <meta name="description" content="Configure your GodMode focus experience." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="settings.css" />
+
+  <script src="killd-settings.js"></script>
+  <script>
+    KillDSettings.applyTheme(KillDSettings.load().theme);
+  </script>
+</head>
+<body>
+  <div class="bg">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--blue"></div>
+    <div class="bg-glow bg-glow--red"></div>
+    <div class="bg-scanlines"></div>
+  </div>
+
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app app--settings" id="app">
+    <header class="settings-header glass">
+      <a href="dashboard.html" class="dash-back" aria-label="Back to dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </a>
+      <div class="settings-header-center">
+        <h1 class="settings-title">Settings</h1>
+        <p class="settings-subtitle">GodMode config</p>
+      </div>
+      <span class="settings-header-spacer" aria-hidden="true"></span>
+    </header>
+
+    <!-- Timer duration -->
+    <section class="settings-card glass" aria-labelledby="timerHeading">
+      <div class="settings-card-head">
+        <span class="settings-card-icon" aria-hidden="true">&#9672;</span>
+        <div>
+          <p class="card-label">Focus system</p>
+          <h2 class="settings-card-title" id="timerHeading">Timer duration</h2>
+        </div>
+      </div>
+      <p class="settings-hint">Choose your default focus session length</p>
+
+      <div class="duration-presets" id="durationPresets" role="group" aria-label="Timer duration">
+        <button type="button" class="duration-btn" data-preset="deep" data-seconds="1500">
+          <span class="duration-glow"></span>
+          <span class="duration-time">25</span>
+          <span class="duration-unit">min</span>
+          <span class="duration-name">Deep Work</span>
+        </button>
+        <button type="button" class="duration-btn" data-preset="study" data-seconds="900">
+          <span class="duration-glow"></span>
+          <span class="duration-time">15</span>
+          <span class="duration-unit">min</span>
+          <span class="duration-name">Study Sprint</span>
+        </button>
+        <button type="button" class="duration-btn" data-preset="quick" data-seconds="300">
+          <span class="duration-glow"></span>
+          <span class="duration-time">5</span>
+          <span class="duration-unit">min</span>
+          <span class="duration-name">Quick Focus</span>
+        </button>
+      </div>
+      <p class="settings-selected" id="selectedDurationLabel">Selected: 25 min Deep Work</p>
+    </section>
+
+    <!-- Toggles -->
+    <section class="settings-card glass" aria-labelledby="prefsHeading">
+      <div class="settings-card-head">
+        <span class="settings-card-icon" aria-hidden="true">&#9881;</span>
+        <div>
+          <p class="card-label">Preferences</p>
+          <h2 class="settings-card-title" id="prefsHeading">Controls</h2>
+        </div>
+      </div>
+
+      <ul class="settings-list">
+        <li class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name">Dark mode</span>
+            <span class="setting-desc">Cyberpunk black theme</span>
+          </div>
+          <button type="button" class="toggle" id="themeToggle" role="switch" aria-checked="true" aria-label="Dark mode">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </button>
+        </li>
+        <li class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name">Notifications</span>
+            <span class="setting-desc" id="notifDesc">Session alerts</span>
+          </div>
+          <button type="button" class="toggle" id="notifToggle" role="switch" aria-checked="false" aria-label="Notifications">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </button>
+        </li>
+        <li class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name">Focus sounds</span>
+            <span class="setting-desc">Start, complete & badge SFX</span>
+          </div>
+          <button type="button" class="toggle toggle--on" id="soundToggle" role="switch" aria-checked="true" aria-label="Focus sounds">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <a href="dashboard.html" class="btn-nav btn-nav--dashboard glass-btn">
+      <span class="btn-glow btn-glow--blue"></span>
+      <span class="btn-label">BACK TO DASHBOARD</span>
+    </a>
+
+    <nav class="bottom-nav" aria-label="App navigation">
+      <a href="index.html" class="nav-item" title="Home"></a>
+      <a href="dashboard.html" class="nav-item" title="Dashboard"></a>
+      <span class="nav-item nav-item--active" title="Settings"></span>
+    </nav>
+  </main>
+
+  <script src="settings.js"></script>
+</body>
+</html>
